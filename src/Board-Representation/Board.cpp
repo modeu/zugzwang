@@ -23,8 +23,8 @@ void Board::updateOccupancies() {
     occupancies[BLACK] = 0ULL;
 
     for (int i = 0; i < PIECE_TYPE_NB; i++) {
-        occupancies[WHITE] = pieces[WHITE][i];
-        occupancies[BLACK] = pieces[BLACK][i];
+        occupancies[WHITE] |= pieces[WHITE][i];
+        occupancies[BLACK] |= pieces[BLACK][i];
     }
 
     occupancies[COLOR_NB] = occupancies[WHITE] | occupancies[BLACK];
@@ -38,6 +38,9 @@ void Board::clearBoard() {
     enPassantSquare = NO_SQUARE;
     castlingRights = NO_CASTLE;
     sideToMove = WHITE;
+
+    halfMoveClock = 0;
+    fullMoveClock = 1;
 }
 
 void Board::parseFEN(const std::string &fen) {
@@ -62,7 +65,7 @@ void Board::parseFEN(const std::string &fen) {
 
             if (pieceType != PIECE_TYPE_NB) {
                 Square sq = makeSquare(file, rank);
-                pieces[color][pieceType] = squareBB(sq);
+                pieces[color][pieceType] |= squareBB(sq);
                 pieceOn[sq] = makePiece(color, pieceType);
                 file++; 
             }
@@ -120,7 +123,7 @@ void Board::printBoard() const {
         std::cout << std::endl;
     }
 
-    std::cout << " A B C D E F G H" << std::endl;
+    std::cout << "  A B C D E F G H" << std::endl;
 }
 
 
