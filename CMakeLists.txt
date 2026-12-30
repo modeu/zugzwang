@@ -17,7 +17,7 @@ endif()
 
 # Alles ausser main.cpp, damit die Tests denselben Code nutzen
 add_library(engine STATIC 
-  src/Board-Representation/board.cpp
+  src/Board-Representation/Board.cpp
 )
 target_include_directories(engine PUBLIC src)
 target_compile_options(engine PUBLIC -Wall -Wextra -Wpedantic)

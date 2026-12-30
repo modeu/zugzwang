@@ -1,13 +1,11 @@
 #pragma once
 #include <cstdint>
+#include <cassert>
 
 namespace Zugzwang {
 
 using BitBoard = uint64_t;
-using Piece = int8_t;
 using Move = uint32_t;
-
-constexpr Piece NO_PIECE = -1;
 
 enum Square : uint8_t {
     A1, B1, C1, D1, E1, F1, G1, H1, 
@@ -31,6 +29,12 @@ enum Color : uint8_t {
     COLOR_NB
 };
 
+enum Piece : uint8_t {
+    WPAWN, WKNIGHT, WBISHOP, WROOK, WQUEEN, WKING,
+    BPAWN, BKNIGHT, BBISHOP, BROOK, BQUEEN, BKING,
+    NO_PIECE
+};
+
 constexpr Color operator~(Color c) {
     return static_cast<Color>(c ^ 1);
 }
@@ -47,14 +51,17 @@ constexpr Piece makePiece(Color c, PieceType pt) {
 }
 
 constexpr Color colorOf(Piece p) {
-    return static_cast<Color>(p / PIECE_TYPE_NB);
+    assert(p < NO_PIECE);
+    return static_cast<Color>(static_cast<int>(p) / static_cast<int>(PIECE_TYPE_NB));
 }
 
 constexpr PieceType typeOf(Piece p) {
-    return static_cast<PieceType>(p % PIECE_TYPE_NB);
+    assert(p < NO_PIECE);
+    return static_cast<PieceType>(static_cast<int>(p) % static_cast<int>(PIECE_TYPE_NB));
 }
 
-constexpr BitBoard sqaureBB(Square sq) {
+constexpr BitBoard squareBB(Square sq) {
+    assert(sq < SQUARE_NB);
     return (1ULL << sq);
 } 
 
