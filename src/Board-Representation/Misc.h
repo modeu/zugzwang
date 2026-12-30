@@ -4,6 +4,8 @@
 
 namespace Zugzwang {
 
+
+//-------------Datatype definition---------------------
 using BitBoard = uint64_t;
 using Move = uint32_t;
 
@@ -35,6 +37,16 @@ enum Piece : uint8_t {
     NO_PIECE
 };
 
+enum CastlingRights : uint8_t {
+    NO_CASTLE = 0b0000,
+    CASTLE_WK = 0b0001,
+    CASTLE_WQ = 0b0010,
+    CASTLE_BK = 0b0100,
+    CASTLE_BQ = 0b1000
+};
+
+
+//---------Helper Functions---------------
 constexpr Color operator~(Color c) {
     return static_cast<Color>(c ^ 1);
 }
@@ -63,6 +75,28 @@ constexpr PieceType typeOf(Piece p) {
 constexpr BitBoard squareBB(Square sq) {
     assert(sq < SQUARE_NB);
     return (1ULL << sq);
-} 
+}
+
+constexpr CastlingRights operator|(CastlingRights a, CastlingRights b) {
+    return static_cast<CastlingRights>(static_cast<uint8_t>(a) | static_cast<uint8_t>(b));
+}
+
+constexpr CastlingRights operator&(CastlingRights a, CastlingRights b) {
+    return static_cast<CastlingRights>(static_cast<uint8_t>(a) & static_cast<uint8_t>(b));
+}
+
+constexpr CastlingRights& operator|=(CastlingRights& a, CastlingRights b) {
+    return a = a | b;
+}
+
+constexpr CastlingRights& operator&=(CastlingRights& a, CastlingRights b) {
+    return a = a & b;
+}
+
+constexpr CastlingRights& operator&=(CastlingRights& a, int b) {
+    return a = a & static_cast<CastlingRights>(b);
+}
+
+
 
 }
