@@ -13,6 +13,7 @@ constexpr PieceType charToPieceType(char c) {
         case 'r': return ROOK;
         case 'q': return QUEEN;
         case 'k': return KING;
+        default: return PIECE_TYPE_NB;
     }
 }
 
@@ -104,6 +105,22 @@ void Board::parseFEN(const std::string &fen) {
 
     if (ss >> token) halfMoveClock = stoi(token);
     if (ss >> token) fullMoveClock = stoi(token);
+}
+
+void Board::printBoard() const {
+    BitBoard occupied = occupancies[COLOR_NB];
+
+    for (int rank = 7; rank >= 0; rank--) {
+        std::cout << rank + 1 << " ";
+        for (int file = 0; file < 8; file++) {
+            Square sq = makeSquare(file, rank);
+            std::cout << ((occupied >> sq) & 1) << " ";
+        }
+
+        std::cout << std::endl;
+    }
+
+    std::cout << " A B C D E F G H" << std::endl;
 }
 
 
